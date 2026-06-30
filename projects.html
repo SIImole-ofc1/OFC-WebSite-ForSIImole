@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — SIImole</title>
+  <meta name="description" content="Explore the projects and work delivered by SIImole." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-dot"></div>
+      SII<span>mole</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <p class="section-label" style="justify-content: center;">Our Work</p>
+    <h1 class="gradient-text">Projects</h1>
+    <p>A selection of things we have built, shipped, and are proud of.</p>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div style="max-width: 1140px; margin: 40px auto 0; padding: 0 24px;">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="filter-tabs">
+      <button class="filter-btn active" data-filter="all" onclick="filterProjects(this, 'all')">All</button>
+      <button class="filter-btn" data-filter="development" onclick="filterProjects(this, 'development')">Development</button>
+      <button class="filter-btn" data-filter="design" onclick="filterProjects(this, 'design')">Design</button>
+      <button class="filter-btn" data-filter="tools" onclick="filterProjects(this, 'tools')">Tools</button>
+    </div>
+  </div>
+
+  <style>
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--grey-lt);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--grey); color: var(--white); }
+    .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .project-card { transition: opacity 0.3s, transform 0.3s, border-color 0.2s; }
+    .project-card.hidden { opacity: 0; pointer-events: none; transform: scale(0.97); }
+  </style>
+
+  <!-- PROJECTS GRID -->
+  <div class="section" style="padding-top: 32px;">
+    <div class="card-grid" id="projects-grid">
+
+      <div class="project-card" data-category="development">
+        <div class="project-thumb">🌐</div>
+        <div class="project-body">
+          <h3>Official Website</h3>
+          <p>The SIImole official website — designed and built entirely in-house, deployed on Cloudflare Pages.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Cloudflare</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="tools">
+        <div class="project-thumb">🛠</div>
+        <div class="project-body">
+          <h3>Internal Tool Suite</h3>
+          <p>A set of internal utilities built to streamline how the SIImole team operates day-to-day.</p>
+          <div class="tag-list">
+            <span class="tag">Tooling</span>
+            <span class="tag">Automation</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="design">
+        <div class="project-thumb">🎨</div>
+        <div class="project-body">
+          <h3>Brand Identity</h3>
+          <p>Complete visual identity system for SIImole — logo, color palette, typography, and usage guidelines.</p>
+          <div class="tag-list">
+            <span class="tag">Design</span>
+            <span class="tag">Branding</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="development">
+        <div class="project-thumb">⚙️</div>
+        <div class="project-body">
+          <h3>Backend Service</h3>
+          <p>A scalable backend service powering internal SIImole operations and data management workflows.</p>
+          <div class="tag-list">
+            <span class="tag">Backend</span>
+            <span class="tag">API</span>
+            <span class="tag">Infrastructure</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="tools">
+        <div class="project-thumb">🤖</div>
+        <div class="project-body">
+          <h3>Automation Scripts</h3>
+          <p>Custom scripts that automate repetitive tasks, saving the team hours every week.</p>
+          <div class="tag-list">
+            <span class="tag">Scripts</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Python</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="development">
+        <div class="project-thumb">📱</div>
+        <div class="project-body">
+          <h3>Community Platform</h3>
+          <p>A platform built for the SIImole community — connecting members and facilitating collaboration.</p>
+          <div class="tag-list">
+            <span class="tag">Platform</span>
+            <span class="tag">Community</span>
+            <span class="tag">Web</span>
+          </div>
+          <a class="project-link" href="#">View Project →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="padding: 64px 24px; text-align: center; border-top: 1px solid var(--border);">
+    <h2 class="section-title" style="max-width: 440px; margin: 0 auto 12px;">Have a project idea?</h2>
+    <p style="color: var(--grey-lt); font-size: 0.95rem; margin-bottom: 28px;">We are always open to interesting proposals and collaborations.</p>
+    <a class="btn btn-primary" href="contact.html">Start a Conversation</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-dot"></div>
+          SII<span>mole</span>
+        </div>
+        <p>Official organization website. Building with purpose, delivering with precision.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><a href="about.html#team">Team</a></li>
+          <li><a href="about.html#values">Values</a></li>
+          <li><a href="projects.html">Our Work</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 SIImole. All rights reserved.</p>
+      <a href="https://github.com/Official-SIImole-WebSite" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function filterProjects(btn, category) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+  </script>
+</body>
+</html>
